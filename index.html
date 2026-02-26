@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>臺灣旅遊推廣網站</title>
+    <link rel="icon" href="./media_files/images/logo.svg">
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="app">
+    <header class="d-flex justify-content-between align-items-center px-4">
+        <img class="logo" src="./media_files/images/logo.svg" alt="LOGO" draggable="false">
+
+        <nav class="desktop-nav">
+            <a href="#culture" class="btn btn-outline-secondary m-1">
+                <img src="./media_files/icons/icon-pin.svg" alt="pin" draggable="false"> 區域指南
+            </a>
+            <a href="#area" class="btn btn-outline-secondary m-1">
+                <img src="./media_files/icons/icon-utensils.svg" alt="utensils" draggable="false"> 體驗活動
+            </a>
+            <a href="#useful" class="btn btn-outline-secondary m-1">
+                <img src="./media_files/icons/icon-globe.svg" alt="globe" draggable="false"> 實用資訊
+            </a>
+            <a href="#important" class="btn btn-outline-secondary m-1">
+                <img src="./media_files/icons/icon-globe.svg" alt="landmark" draggable="false"> 重要資訊
+            </a>
+            <a href="#content" class="btn btn-outline-secondary m-1">
+                <img src="./media_files/icons/icon-globe.svg" alt="train" draggable="false"> 聯絡我們
+            </a>
+        </nav>
+
+        <div class="menu-toggle">
+            <button class="btn btn-outline-secondary" @click="open = !open">
+                &#9776;
+            </button>
+        </div>
+
+        <transition name="drawer">
+            <div v-if="open" class="mobile-menu" @click="open = false">
+                <nav>
+                    <div class="d-flex justify-content-between align-items-center p-3">
+                        <h4>Menu</h4>
+                        <button class="btn btn-outline-secondary">&#215;</button>
+                    </div>
+                    <a href="#culture"><img src="./media_files/icons/icon-pin.svg" alt="pin" draggable="false">區域指南</a>
+                    <a href="#area"><img src="./media_files/icons/icon-utensils.svg" alt="utensils" draggable="false">體驗活動</a>
+                    <a href="#useful"><img src="./media_files/icons/icon-globe.svg" alt="globe" draggable="false">實用資訊</a>
+                    <a href="#important"><img src="./media_files/icons/icon-globe.svg" alt="landmark" draggable="false">重要資訊</a>
+                    <a href="#content"><img src="./media_files/icons/icon-globe.svg" alt="train" draggable="false">聯絡表單</a>
+                </nav>
+            </div>
+        </transition>
+    </header>
+    <section id="hero">
+        <div class="hero-wrap">
+            <picture>
+                <source media="(min-width: 760px)" srcset="./media_files/images/taiwan-cover.jpg">
+                <img class="taiwanImg" src="./media_files/images/taiwan-cover-low-res.jpg" alt="Taiwan"
+                     draggable="false">
+            </picture>
+
+            <div class="hero-explore">
+                <h1>台灣:小島嶼，大冒險</h1>
+                <h6>從大理石峽谷到霓虹夜晚——探索四大區域，發掘無窮體驗。</h6>
+                <a href="#culture" class="btn btn-success m-2">探索區域</a>
+            </div>
+        </div>
+    </section>
+    <section id="culture" class="scroll-fade">
+        <div>
+            <div class="title-box text-center mb-4">
+                <h2>分區指南</h2>
+                <p>Click a region on the map to explore.</p>
+            </div>
+            <div class="map-box">
+                <div class="map-container">
+                    <img class="taiwan-map card-box" src="./media_files/images/taiwan-map.svg" draggable="false"
+                         alt="Map">
+
+                    <div class="regions-box">
+                        <div class="region-north"
+                             :style="{ '--bgcolor': regions.north?.color }"
+                             @click="focusRegion('north')"></div>
+
+                        <div class="region-central"
+                             :style="{ '--bgcolor': regions.central?.color }"
+                             @click="focusRegion('central')"></div>
+
+                        <div class="region-east"
+                             :style="{ '--bgcolor': regions.east?.color }"
+                             @click="focusRegion('east')"></div>
+
+                        <div class="region-south"
+                             :style="{ '--bgcolor': regions.south?.color }"
+                             @click="focusRegion('south')"></div>
+                    </div>
+                </div>
+
+                <div class="attractions-box">
+                    <div v-for="(region, key) in regions"
+                         :key="key"
+                         :id="'card-' + key"
+                         :class="{ 'active': activeRegion === key }"
+                         @click="activeRegion = key">
+
+                        <h1 style="text-transform: capitalize">{{ key }}</h1>
+
+                        <p>{{ region.summary }}</p>
+
+                        <div class="hover-box">
+                            <div v-for="attraction in region.list" :key="attraction.id">
+                                <strong>{{ attraction.name }}</strong>: {{ attraction.desc }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="area" class="scroll-fade">
+        <div class="container">
+            <div class="title-box text-center mb-4">
+                <h2>文化與美食體驗</h2>
+                <p>Cultural & Culinary Experiences</p>
+            </div>
+
+            <div class="area-btn-group">
+                <div class="btn-group">
+                    <button v-for="(item, index) in experiences"
+                            :key="index"
+                            class="btn"
+                            :class="activeIndex === index ? 'btn-dark' : 'btn-outline-dark'"
+                            @click="activeIndex = index">
+                        {{ item.name }}
+                    </button>
+                </div>
+            </div>
+
+            <transition name="fade" mode="out-in">
+
+                <div :key="activeIndex" class="card-box">
+
+                    <h3 class="text-wrapper">{{ currentExp.name }}</h3>
+
+                    <div>
+                        <div id="myStaticCarousel" class="carousel slide" data-ride="carousel">
+                            <div class="carousel-inner">
+                                <div v-for="(img, i) in currentExp.images" :key="i"
+                                     class="carousel-item"
+                                     :class="{ active: i === 0 }">
+
+                                    <div class="d-md-flex align-items-center bg-white overflow-hidden border rounded">
+                                        <div class="col-md-7 p-0 img-area">
+                                            <picture>
+                                                <source media="(min-width: 760px)" :srcset="img.full">
+                                                <img class="d-block w-100" :src="img.low" :alt="currentExp.name">
+                                            </picture>
+                                        </div>
+                                        <div class="col-md-5 p-4 text-area">
+                                            <h3 class="font-weight-bold text-dark">{{ img.title }}</h3>
+                                            <p class="text-secondary mt-3">{{ img.desc }}</p>
+
+                                            <div class="mt-4 text-right">
+                                                <button class="btn btn-success shadow-sm">
+                                                    Ask about this experience &raquo;
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="carousel-control-prev" href="#myStaticCarousel" role="button" data-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </a>
+                            <a class="carousel-control-next" href="#myStaticCarousel" role="button" data-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </transition>
+        </div>
+    </section>
+    <section id="useful" class="scroll-fade">
+        <div class="container" style="padding: 20px;">
+            <div class="title-box text-center mb-4">
+                <h2>實用資訊</h2>
+                <p>整理行囊——讓旅行變得簡單。</p>
+            </div>
+
+            <div class="area-btn-group">
+                <div class="btn-group">
+                    <button v-for="(config, key) in categoryMap"
+                            :key="key"
+                            class="btn"
+                            :class="activeCategory === key ? 'btn-dark' : 'btn-outline-dark'"
+                            @click="activeCategory = key">
+                        {{ config.label }}
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <transition name="fade" mode="out-in">
+                        <div :key="activeCategory">
+
+                            <div v-if="usefulItems[activeCategory] && usefulItems[activeCategory].length > 0"
+                                 class="useful-grid">
+
+                                <details v-for="item in usefulItems[activeCategory]"
+                                         :key="item.id"
+                                         class="card-box border-0"
+                                         style="cursor: pointer;">
+
+                                    <summary class="d-flex align-items-center justify-content-between"
+                                             style="outline: none;">
+                                        <div class="d-flex align-items-center">
+                                            <img :src="item.icon || categoryMap[activeCategory].icon" class="mr-3"
+                                                 style="width: 24px;">
+                                            <h5 class="m-0 font-weight-bold">{{ item.title }}</h5>
+                                        </div>
+                                        <span class="accordion-arrow">&#9662;</span>
+                                    </summary>
+
+                                    <div class="accordion-body mt-3 pt-3 border-top text-secondary">
+                                        <div v-html="item.body"></div>
+                                    </div>
+                                </details>
+
+                            </div>
+
+                            <div v-else class="text-center text-muted py-4">
+                                ERROR╰(*°▽°*)╯
+                            </div>
+
+                        </div>
+                    </transition>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="important" class="scroll-fade">
+        <div class="container" style="padding: 20px;">
+            <div class="title-box text-center mb-4">
+                <h2>重要資訊</h2>
+                <p>台灣之旅的官方支援與關鍵聯絡方式。</p>
+            </div>
+
+            <div class="important-grid">
+
+                <div class="card-box">
+                    <h3>
+                        <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                        中華民國交通部觀光署
+                    </h3>
+                    <span>
+                        <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                        +886-2-0000-0000
+                    </span>
+                    <span>
+                    <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                    info@example.com
+                </span>
+
+                    <div class="mt-3">
+                        <button v-if="!isSpeaking" @click="speakText" class="btn btn-dark btn-sm mr-2">
+                            語音朗讀 &#9654;
+                        </button>
+                        <button v-else @click="stopText" class="btn btn-danger btn-sm mr-2">
+                            停止 &#9632;
+                        </button>
+                    </div>
+                    <span v-if="!isTtsSupported" class="text-danger small mt-2">
+                    此瀏覽器不支援語音合成功能。
+                </span>
+                </div>
+
+                <div class="card-box">
+                    <h3>
+                        <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                        官方網站 QR Code
+                    </h3>
+                    <div class="qr-container">
+                        <img style="width: 80px;" src="./media_files/images/QRcode.png" alt="QR Code">
+                        <div>
+                            <small class="d-block mb-2 text-muted">← 掃描造訪</small>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                開啟網站
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <h3>
+                        <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                        緊急及安全聯絡
+                    </h3>
+                    <span>
+                    <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                    報警：110
+                </span>
+                    <span>
+                    <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                    消防/救護車：119
+                </span>
+                    <span>
+                    <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                    旅遊諮詢：0800-011-765
+                </span>
+                </div>
+
+                <div class="card-box full-width">
+                    <div>
+                        <h3 class="mb-2">
+                            <img class="icon" src="./media_files/icons/icon-globe.svg" alt="icon">
+                            旅遊手冊下載
+                        </h3>
+                        <p class="text-muted mb-0">包含地圖、行程與台灣旅遊必備資訊的綜合 PDF 手冊。</p>
+                    </div>
+                    <div class="mt-3 mt-lg-0">
+                        <a href="./media_files/pdf/taiwan-travel-guide.pdf" download="taiwan.pdf"
+                           class="btn btn-outline-secondary mx-4">下載旅遊手冊<br> (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="content" class="scroll-fade">
+        <div class="container" style="padding: 20px;">
+            <div class="title-box text-center mb-4">
+                <h2>旅遊諮詢</h2>
+                <p>獲取專屬於您的台灣冒險規劃建議。</p>
+            </div>
+
+            <form @submit.prevent="submitForm" class="contact-form-grid w-100 card-box">
+
+                <div>
+                    <label for="name">姓名 <span class="text-danger">*</span></label>
+                    <input type="text" v-model="form.name" id="name" tabindex="1" placeholder="您的全名">
+                </div>
+
+                <div>
+                    <label for="email">信箱 <span class="text-danger">*</span></label>
+                    <input type="email" v-model="form.email" id="email" tabindex="2" placeholder="you@example.com">
+                </div>
+
+                <div>
+                    <label for="country">國家</label>
+                    <input type="text" v-model="form.country" id="country" tabindex="3" placeholder="您來自哪裡？">
+                </div>
+
+                <div>
+                    <label for="interests">興趣</label>
+                    <input type="text" v-model="form.interests" id="interests" tabindex="4"
+                           placeholder="文化、美食、自然、海灘…">
+                </div>
+
+                <div class="form-full-width">
+                    <label for="message">留言 <span class="text-danger">*</span></label>
+                    <textarea v-model="form.message" id="message" tabindex="5" placeholder="告訴我們您的夢想台灣之旅！"
+                              rows="5"></textarea>
+                </div>
+
+                <div class="form-full-width text-center">
+                <span v-if="feedbackMsg" class="feedback-msg" :class="isError ? 'text-error' : 'text-success'">
+                    {{ feedbackMsg }}
+                </span>
+                    <button tabindex="6" type="submit" class="btn btn-outline-success btn-lg w-100"
+                            :disabled="isLoading">提交
+                        (Submit)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <footer>
+        <div class="d-flex justify-content-sm-around">
+            <img src="./media_files/images/logo.svg" alt="Logo" class="logo">
+            <div>
+                <img src="./media_files/icons/icon-facebook.svg" alt="icon" class="icon">
+                <img src="./media_files/icons/icon-instagram.svg" alt="icon" class="icon">
+                <img src="./media_files/icons/icon-youtube.svg" alt="icon" class="icon">
+            </div>
+        </div>
+        <div class="d-flex justify-content-sm-around">
+            <span>&copy; 探索台灣 (Taiwan Explorer)</span>
+            <span>隱私權政策 條款與細則</span>
+        </div>
+    </footer>
+</div>
+<script src="./vue.3.5.13.js"></script>
+<script src="./jquery.js"></script>
+<script src="./bootstrap.js"></script>
+<script>
+    const {createApp} = Vue
+
+    createApp({
+        data() {
+            return {
+                open: false,
+                isError: false,
+                isLoading: false,
+                isSpeaking: false,
+                regions: {},
+                usefulItems: {},
+                activeRegion: null,
+                speechInstance: null,
+                activeIndex: 0,
+                activeCategory: 'transportation',
+                tts: '台灣觀光署：電話 +886-2-0000-0000。電子郵件 info at example dot com。官方網站 example dot com。如需緊急援助，請撥打 110 報警或 119 救護。',
+                isTtsSupported: 'speechSynthesis' in window,
+                experiences: [
+                    {
+                        name: '文化體驗',
+                        images: [
+                            {
+                                full: './media_files/images/cultural-1.jpg',
+                                low: './media_files/images/cultural-1-low-res.jpg',
+                                title: '寺廟禮儀巡禮', desc: '學習上香儀式、抽籤及在地習俗。'
+                            },
+                            {
+                                full: './media_files/images/cultural-2.jpg',
+                                low: './media_files/images/cultural-2-low-res.jpg',
+                                title: '原住民工藝', desc: '與原住民工匠一起製作織品與木雕。'
+                            },
+                            {
+                                full: './media_files/images/cultural-3.jpg',
+                                low: './media_files/images/cultural-3-low-res.jpg',
+                                title: '阿里山茶道', desc: '品嚐高山烏龍茶並學習沖泡技藝。'
+                            }
+                        ]
+                    },
+                    {
+                        name: '在地美食',
+                        images: [
+                            {
+                                full: './media_files/images/culinary-1.jpg',
+                                low: './media_files/images/culinary-1-low-res.jpg',
+                                title: '夜市品嚐', desc: '臭豆腐、珍珠奶茶、蚵仔煎等在地美味。'
+                            },
+                            {
+                                full: './media_files/images/culinary-2.jpg',
+                                low: './media_files/images/culinary-2-low-res.jpg',
+                                title: '花蓮產地到餐桌', desc: '新鮮漁獲、海景與在地食譜。'
+                            },
+                            {
+                                full: './media_files/images/culinary-3.jpg',
+                                low: './media_files/images/culinary-3-low-res.jpg',
+                                title: '鳳梨酥手作坊', desc: '親手製作經典點心帶回家。'
+                            }
+                        ]
+                    }
+                ],
+                categoryMap: {
+                    'transportation': {label: '交通運輸', icon: './media_files/icons/icon-train.svg'},
+                    'accommodation': {label: '住宿推薦', icon: './media_files/icons/icon-landmark.svg'},
+                    'shopping': {label: '購物指南', icon: './media_files/icons/icon-utensils.svg'}
+                },
+                form: {
+                    name: '',
+                    email: '',
+                    country: '',
+                    interests: '',
+                    message: ''
+                },
+                csrfToken: '',
+                feedbackMsg: '',
+            }
+
+        },
+        computed: {
+            currentExp() {
+                return this.experiences[this.activeIndex];
+            }
+        },
+        mounted() {
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 760) {
+                    this.open = false;
+                }
+            });
+
+            this.getRegions();
+            this.getInfoItems();
+            this.getCsrfToken();
+
+            const options = {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('show');
+                    } else {
+                        e.target.classList.remove('show');
+                    }
+                });
+            }, options);
+
+            setTimeout(() => {
+                const hiddenElements = document.querySelectorAll('.scroll-fade');
+                hiddenElements.forEach((el) => observer.observe(el));
+            }, 100);
+        }
+        ,
+        methods: {
+            getRegions() {
+                fetch('./api/getRegions.php')
+                    .then(r => r.json())
+                    .then(data => {
+                        const org = {};
+
+                        data.forEach(item => {
+                            const k = item.key;
+
+                            if (!org[k]) {
+                                org[k] = {
+                                    key: k,
+                                    color: item.color,
+                                    summary: item.summary,
+                                    list: []
+                                };
+                            }
+
+                            org[k].list.push({
+                                id: item.id,
+                                name: item.name,
+                                desc: item.description
+                            });
+                        });
+
+                        this.regions = org;
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+            },
+            getInfoItems() {
+                fetch('./api/getItem.php')
+                    .then(r => r.json())
+                    .then(data => {
+                        const org = {};
+                        Object.keys(this.categoryMap).forEach(key => {
+                            org[key] = [];
+                        });
+
+                        data.forEach(item => {
+                            const cat = item.category;
+
+                            if (org[cat]) {
+                                let iconPath = null;
+                                if (item.icon) {
+                                    const iconName = item.icon.replace('#i', 'icon');
+                                    iconPath = `./media_files/icons/${iconName}.svg`;
+                                }
+                                org[cat].push({
+                                    id: item.id,
+                                    title: item.title,
+                                    body: item.body,
+                                    icon: iconPath
+                                });
+                            }
+                        });
+
+                        this.usefulItems = org;
+                    })
+                    .catch(error => console.error('Error:', error));
+            },
+            focusRegion(key) {
+                this.activeRegion = key;
+                this.$nextTick(() => {
+                    const element = document.getElementById('card-' + key);
+                    if (element) {
+                        element.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                });
+            },
+            speakText() {
+                if (!this.isTtsSupported) return;
+
+                window.speechSynthesis.cancel();
+
+                this.speechInstance = new SpeechSynthesisUtterance(this.tts);
+                this.speechInstance.lang = 'zh-TW';
+                this.speechInstance.onend = () => {
+                    this.isSpeaking = false;
+                };
+                window.speechSynthesis.speak(this.speechInstance);
+                this.isSpeaking = true;
+            },
+
+            stopText() {
+                window.speechSynthesis.cancel();
+                this.isSpeaking = false;
+            },
+
+            getCsrfToken() {
+                fetch('./api/csrf.php')
+                    .then(res => res.json())
+                    .then(data => {
+                        this.csrfToken = data.token;
+                    });
+            },
+            submitForm() {
+
+                this.isLoading = true;
+                this.feedbackMsg = '出不來';
+
+
+                fetch('./api/feedback-json.php', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        ...this.form,
+                        csrf_token: this.csrfToken,
+                    })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        this.isLoading = false;
+                        this.feedbackMsg = data.message;
+                        this.isError = !data.status;
+
+                        if (data.status) {
+                            this.form = {name: '', email: '', country: '', interests: '', message: ''};
+                            this.getCsrfToken();
+                        }
+                    })
+            }
+        }
+    }).mount('#app')
+</script>
+</body>
+</html>

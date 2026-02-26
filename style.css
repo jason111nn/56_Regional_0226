@@ -1,0 +1,473 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+}
+
+body {
+    margin: 0;
+    width: 100vw;
+    overflow-x: hidden;
+    background: #f4f4f4;
+    user-select: none;
+}
+
+a > img {
+    width: 20px;
+}
+
+.card-box {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(154, 154, 154, 0.4);
+    transition: .3s;
+}
+
+.card-box:hover,.card-box:active{
+    transform: scale(101%);
+}
+
+.contact-form-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 auto;
+ }
+
+.icon {
+    width: 24px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 60px;
+    z-index: 100;
+    flex-wrap: wrap;
+    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.logo {
+    height: 60px;
+}
+
+.desktop-nav {
+    display: flex;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(21, 21, 21, 0.83);
+    z-index: 2000;
+}
+
+.mobile-menu > nav {
+    width: 60vw;
+    height: 100vh;
+    z-index: 50;
+    background: white;
+    display: flex;
+    flex-direction: column;
+
+    & a {
+        text-decoration: none;
+        color: black;
+        padding: 20px;
+        border-bottom: 1px solid gray;
+        display: flex;
+        align-items: center;
+    }
+
+    & a img {
+        margin-right: 10px;
+        width: 20px;
+    }
+}
+
+#hero {
+    width: 100vw;
+}
+
+.hero-wrap {
+    position: relative;
+    background-color: black;
+}
+
+.taiwanImg {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.7;
+    display: block;
+}
+
+.hero-explore {
+    position: absolute;
+    left: 10vw;
+    bottom: 20vh;
+    color: #fff;
+}
+
+.hero-explore h1 {
+    font-size: 60px;
+    margin-bottom: 16px;
+}
+
+#culture {
+    padding: 20px;
+}
+
+.map-box {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.map-container {
+    position: relative;
+    display: inline-block;
+    min-height: 85vh;
+    max-width: 100vw;
+}
+
+.taiwan-map {
+    width: 100%;
+    height: 100%;
+}
+
+.regions-box {
+    position: absolute;
+    top: 8.5%;
+    left: 10%;
+    width: 80%;
+    height: 90%;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 1px;
+    overflow: hidden;
+}
+
+.regions-box > div {
+    background: var(--bgcolor);
+    opacity: 0.4;
+    border-radius: 16px;
+    transition: opacity 0.3s;
+}
+
+.regions-box > div:hover {
+    opacity: 0.6;
+}
+
+.region-north {
+    grid-column: span 2;
+}
+
+.region-east {
+    grid-row: span 2;
+}
+
+.attractions-box {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.attractions-box > div {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.attractions-box > div:hover {
+    transform: translateY(-5px);
+}
+
+.hover-box {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    transition: all 0.4s ease-in-out;
+    overflow: hidden;
+}
+
+.attractions-box > div:hover .hover-box,
+.attractions-box > div.active .hover-box {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.attractions-box > div.active {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.hover-box div {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+#area {
+    padding: 20px;
+}
+
+.area-btn-group {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.text-wrapper {
+    font-weight: bold;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #28a745;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+details > summary {
+    list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-arrow {
+    transition: transform 0.3s ease;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+details[open] .accordion-body {
+    animation: slideOpen 0.4s ease-out forwards;
+    overflow: hidden;
+}
+
+.useful-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+}
+
+.important-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.full-width {
+    grid-column: span 3;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.important-grid .card-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+#myStaticCarousel {
+    padding: 0 60px;
+}
+.experience-content {
+    display: flex;
+    align-items: center;
+    background: #fff;
+}
+.slide {
+    overflow: hidden;
+    border-radius: 12px;
+}
+.img-area img {
+    height: 400px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.carousel-control-next,.carousel-control-prev{
+    background-color: rgba(133, 133, 133, 0.7);
+    width: 50px;
+    height: 50px;
+    top: 45%;
+    border-radius: 50%;
+    backdrop-filter: blur(15px);
+}
+
+.important-grid span,
+.important-grid h3 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.important-grid .icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.qr-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.form-full-width {
+    grid-column: span 2;
+}
+
+.contact-form-grid label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.feedback-msg {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.text-error {
+    color: #dc3545;
+}
+
+footer {
+    background: #f8f9fa;
+    width: 100%;
+    padding: 20px;
+}
+
+
+.drawer-enter-active,
+.drawer-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+    opacity: 0;
+}
+
+.drawer-enter-active nav,
+.drawer-leave-active nav {
+    transition: transform 0.3s ease-out;
+}
+
+.drawer-enter-from nav,
+.drawer-leave-to nav {
+    transform: translateX(-100%);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+.scroll-fade {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.scroll-fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes slideOpen {
+    0% {
+        opacity: 0;
+        max-height: 0;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    100% {
+        opacity: 1;
+        max-height: 500px;
+        margin-top: 1rem !important;
+        padding-top: 1rem !important;
+    }
+}
+
+@media (max-width: 759px) {
+    .desktop-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .map-box,
+    .attractions-box,
+    .useful-grid,
+    .important-grid,
+    .contact-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-full-width, .full-width {
+        grid-column: span 1;
+    }
+
+    .img-area img {
+        height: 250px;
+    }
+
+    .text-area {
+        padding: 20px !important;
+        text-align: center;
+    }
+    #myStaticCarousel {
+        padding: 0 ;
+    }
+}
